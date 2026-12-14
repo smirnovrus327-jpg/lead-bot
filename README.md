@@ -1,4 +1,10 @@
-# Бот приёма заявок (Python, aiogram 3)
+# 🤖 Бот приёма заявок
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![aiogram](https://img.shields.io/badge/aiogram-3-2CA5E0?logo=telegram&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+> Клиент оставляет заявку за несколько шагов, а администратор сразу получает её в Telegram.# Бот приёма заявок (Python, aiogram 3)
 
 Демонстрационный Telegram-бот: клиент оставляет заявку по шагам, администратор сразу получает карточку.
 
