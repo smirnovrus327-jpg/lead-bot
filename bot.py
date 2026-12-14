@@ -160,11 +160,18 @@ async def fallback(message: Message) -> None:
 
 async def main() -> None:
     logging.basicConfig(level=logging.INFO)
-    load_dotenv()
+    # Явные пути: некоторые редакторы (например, Pydroid) запускают код так,
+    # что обычный load_dotenv() ищет .env не в той папке
+    env_paths = [
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"),
+        os.path.abspath(".env"),
+    ]
+    for path in env_paths:
+        load_dotenv(path)
     token = os.getenv("BOT_TOKEN")
     admin_id = os.getenv("ADMIN_ID")
     if not token or not admin_id:
-        raise SystemExit("Заполните BOT_TOKEN и ADMIN_ID в файле .env")
+        raise SystemExit("Нет BOT_TOKEN или ADMIN_ID. Искал файлы:\n" + "\n".join(env_paths))
 
     bot = Bot(token=token, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     # Изоляция событий не даёт двойному нажатию отправить две заявки
